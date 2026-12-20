@@ -1,5 +1,6 @@
 let events=[],limit=12,selected=-1,mode='meal',installPrompt;
-const places=Object.fromEntries(all('#habitat option').map(x=>[x.value,x.textContent]));
+// The active enclosure is always the gecko's. Keep old identifiers for backup validation and export only.
+const places={gecko:'Террариум гаргульи',fish:'Архив · рыбы',frog:'Архив · лягушки',snail:'Архив · улитки',shrimp:'Архив · креветки',crab:'Архив · крабы'};
 const groupsForJournal={
  gecko:['air','shade','humidity','surface','uvi','weight'],
  fish:['water','ph','nh','nitrite','nitrate','gh','kh','changeL','count'],
@@ -14,13 +15,12 @@ const labels={
 };
 const tasks={clean:'Уборка',drink:'Вода заменена',mist:'Опрыскивание',poop:'Стул',shed:'Линька',filter:'Фильтр проверен',mold:'Плесень или гниль'};
 const marks=env=>env==='gecko'?['drink','clean','mist','poop','shed','mold']:['clean','filter','shed'];
-const getEnv=()=>by('habitat').value;
-const keys=()=>groupsForJournal[getEnv()];
+const keys=()=>groupsForJournal['gecko'];
 const results=['Ещё не проверено','Съедено всё','Съедена часть','Отказ','Не удалось оценить'];
 const foods=['Полнорационная смесь','Сверчки','Другое'];
 const units=['г','мл','шт.','порц.','кап.'];
 const options=arr=>arr.map(x=>'<option>'+esc(x)+'</option>').join('');
-const envName=()=>places[getEnv()];
+
 const localStamp=()=>{let t=new Date();return iso(now())+'T'+nn(t.getHours())+':'+nn(t.getMinutes())};
 const stamp=r=>r.date+'T'+r.time;
 const human=r=>(r.date===iso(now())?'Сегодня':dateRu(r.date))+' · '+r.time;
@@ -39,7 +39,6 @@ function diaryRows(){return [['Место','Дата','Время','Тип','С�
 function feedback(r){
  if(r.kind!=='obs')return '';
  const v=r.values;
- if(r.env!=='gecko')return v.nh>0||v.nitrite>0?'В заселённом аквариуме обнаружены аммиак/аммоний или нитрит. Срочно проверьте фильтр и аэрацию, повторите тест и проведите частичную подмену подходящей водой.':'';
  let tips=[];
  if([v.air,v.shade].some(x=>x>=30||x<=18))tips.push('Опасная температура воздуха. Немедленно проверьте независимым прибором и обеспечьте безопасное резервное жильё.');
  else if(v.air>=28||v.shade>24||v.surface>29)tips.push('Проверьте прогрев и наличие прохладного укрытия.');
@@ -53,15 +52,15 @@ function editEvent(kind,index=-1,copy=false){
  mode=kind;selected=copy?-1:index;
  let x=events[index],meal=mode==='meal';
  q.reset();by('warning').textContent='';
- by('forwhom').textContent=envName();by('caption').textContent=(selected>=0?'Изменить · ':'')+(meal?'Кормление':'Замер и уход');
+ by('forwhom').textContent=places.gecko;by('caption').textContent=(selected>=0?'Изменить · ':'')+(meal?'Кормление':'Замер и уход');
  control('date').max=iso(now());control('date').value=selected>=0?x.date:iso(now());control('time').value=selected>=0?x.time:localStamp().slice(-5);
  control('note').value=selected>=0?x.note:'';
  if(meal){
-  by('formbody').innerHTML=(getEnv()==='gecko'?'<label>Тип корма<select name="food">'+options(foods)+'</select></label>':'<input type="hidden" name="food" value="Другое">')+'<label>Название корма<input name="detail" maxlength="80" placeholder="Марка, вид или состав"></label><div class="grid"><label>Предложено<input type="number" step="any" min="0.001" name="qty" placeholder="Количество"></label><label>Единицы<select name="unit">'+options(units)+'</select></label></div><label>Результат<select name="result">'+options(results)+'</select></label><label class="check"><input type="checkbox" name="removed">Остатки убраны</label>';
+  by('formbody').innerHTML='<label>Тип корма<select name="food">'+options(foods)+'</select></label><label>Название корма<input name="detail" maxlength="80" placeholder="Марка, вид или состав"></label><div class="grid"><label>Предложено<input type="number" step="any" min="0.001" name="qty" placeholder="Количество"></label><label>Единицы<select name="unit">'+options(units)+'</select></label></div><label>Результат<select name="result">'+options(results)+'</select></label><label class="check"><input type="checkbox" name="removed">Остатки убраны</label>';
   if(x){for(let k of ['food','detail','qty','unit'])control(k).value=x[k];if(!copy){control('result').value=x.result;control('removed').checked=x.removed}}
   control('food').onchange=()=>{if(control('food').value==='Сверчки')control('unit').value='шт.'};
  }else{
-  by('formbody').innerHTML='<p class="fine">Заполните только измеренные значения или отметьте уход. Пустое поле не считается нулём.</p><div class="grid">'+keys().map(k=>{let [name,unit,min=0,max=1000000]=labels[k];return '<label>'+name+(unit?', '+unit:'')+'<input type="number" name="'+k+'" min="'+min+'" max="'+max+'" step="'+(k==='count'?1:'any')+'" value="'+(x?.values[k]??'')+'"></label>'}).join('')+'</div><div class="grid">'+marks(getEnv()).map(k=>'<label class="check"><input name="actions" type="checkbox" value="'+k+'" '+(x?.actions.includes(k)?'checked':'')+'>'+tasks[k]+'</label>').join('')+'</div>';
+  by('formbody').innerHTML='<p class="fine">Заполните только измеренные значения или отметьте уход. Пустое поле не считается нулём.</p><div class="grid">'+keys().map(k=>{let [name,unit,min=0,max=1000000]=labels[k];return '<label>'+name+(unit?', '+unit:'')+'<input type="number" name="'+k+'" min="'+min+'" max="'+max+'" step="'+(k==='count'?1:'any')+'" value="'+(x?.values[k]??'')+'"></label>'}).join('')+'</div><div class="grid">'+marks('gecko').map(k=>'<label class="check"><input name="actions" type="checkbox" value="'+k+'" '+(x?.actions.includes(k)?'checked':'')+'>'+tasks[k]+'</label>').join('')+'</div>';
  }
  by('entry').showModal();by('entry').scrollTop=0;by('dismiss').focus()
 }
@@ -70,7 +69,7 @@ by('cancel').onclick=by('dismiss').onclick=()=>by('entry').close();
 q.onsubmit=e=>{
  e.preventDefault();let data=new FormData(q);
  const get=k=>String(data.get(k)??'').trim();
- let r={date:get('date'),time:get('time'),kind:mode,env:getEnv(),note:get('note')};
+ let r={date:get('date'),time:get('time'),kind:mode,env:'gecko',note:get('note')};
  const err=t=>by('warning').textContent=t;
  if(stamp(r)>localStamp())return err('Дата или время в будущем. Укажите фактическое время наблюдения.');
  if(mode==='meal'){
@@ -87,7 +86,7 @@ q.onsubmit=e=>{
  if(mode==='obs'&&Object.keys(r.values).length)by('measure').value=Object.keys(r.values)[0];
  save();dashboard();msg(by('persist').hidden?'Запись сохранена':'Запись в памяти. Скачайте резервную копию.')
 };
-function relevant(){return events.map((r,i)=>({r,i})).filter(x=>x.r.env===getEnv()).sort((a,b)=>stamp(b.r).localeCompare(stamp(a.r)))}
+function relevant(){return events.map((r,i)=>({r,i})).filter(x=>x.r.env==='gecko').sort((a,b)=>stamp(b.r).localeCompare(stamp(a.r)))}
 function drawGraph(rows){
  let k=by('measure').value,p=+by('period').value,start=now()-(p-1)*day;
  let pts=rows.filter(r=>r.kind==='obs'&&r.values[k]!==undefined&&Date.parse(r.date)>=start).reverse().map(r=>[Date.parse(r.date)+(+r.time.slice(0,2)*60 + +r.time.slice(-2))*60000,r.values[k],human(r)]);
@@ -101,20 +100,23 @@ function drawGraph(rows){
  target.innerHTML='<svg role="img" aria-label="'+esc(label)+'" viewBox="0 0 '+w+' 155"><g fill="#4a6257" font-size="12">'+[...new Set([lo,hi])].map(v=>'<text x="0" y="'+(Y(v)+4)+'">'+fmt(v)+'</text><path d="M51 '+Y(v)+' H'+(w-4)+'" stroke="#d1d8ce" stroke-dasharray="4 4"/>').join('')+'<text x="54" y="146">'+dateRu(iso(start)).slice(0,5)+'</text><text x="'+(w-4)+'" text-anchor="end" y="146">Сегодня</text></g><path d="'+lines+'" fill="none" stroke="#286348" stroke-width="2.5"/>'+pts.map(([t,v,l])=>'<circle cx="'+X(t)+'" cy="'+Y(v)+'" r="4" fill="#ad4e28" stroke="white"><title>'+l+' · '+fmt(v)+'</title></circle>').join('')+'</svg><div class="fine">'+label+'</div>'
 }
 function dashboard(){
- let env=getEnv(),gecko=env==='gecko',items=relevant(),rows=items.map(x=>x.r),meals=items.filter(x=>x.r.kind==='meal'),last=meals[0]?.r;
+ let items=relevant(),rows=items.map(x=>x.r),meals=items.filter(x=>x.r.kind==='meal'),last=meals[0]?.r;
  by('today').textContent=new Date().toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long'});
- by('petname').textContent=gecko?'Геккон-гаргулья · 45 × 45 × 90 см':envName();
- $('.drawing').hidden=!gecko;
- by('advice').innerHTML=gecko?'':'<div class="notice">Отдельное жильё. Не подселяйте эту группу к гаргулье. Дневник не проверяет пригодность условий для конкретного вида. <a href="#other">Условия содержания →</a></div>';
- by('geckoLinks').hidden=!gecko;
+ for (const [k,target] of [['spring','seenSpring'],['iso','seenIso']]){
+  const latest=weekly.filter(r=>r[k]!==levels[0]).sort((a,b)=>b.date.localeCompare(a.date))[0];
+  by(target).textContent=latest?dateRu(latest.date)+' · '+latest[k]+' →':'1 культура →';
+ }
+ let archived=events.length-items.length;
+ by('archive').hidden=!archived;
+ by('archive').textContent='Записей из прежних профилей в архиве — '+archived+'. Они сохранены в JSON и CSV и не влияют на показатели террариума.';
  let mix=meals.find(x=>x.r.food===foods[0])?.r;
- let hint=mix&&gecko?'Смесь по схеме через вечер · '+dateRu(iso(Date.parse(mix.date)+day*2)):'';
- if(gecko&&mix&&Date.parse(mix.date)+day*2<now())hint='Проверьте график смеси · без двойной порции';
+ let hint=mix?'Смесь по схеме через вечер · '+dateRu(iso(Date.parse(mix.date)+day*2)):'';
+ if(mix&&Date.parse(mix.date)+day*2<now())hint='Проверьте график смеси · без двойной порции';
  let card=(title,val,sub)=>'<div class="card"><span class="label">'+title+'</span><div class="big">'+esc(val)+'</div><small>'+esc(sub)+'</small></div>';
- let metrics=gecko?['air','humidity']:['water','ph'];
+ let metrics=['air','humidity'];
  by('cards').innerHTML=card('Последнее кормление',last?(last.food==='Другое'?last.detail:last.food):'Нет записей',last?[human(last),last.result,hint].filter(Boolean).join(' · '):'Отметьте порцию и аппетит')+metrics.map(k=>{let r=rows.find(x=>x.values?.[k]!==undefined&&x.kind==='obs');return card(labels[k][0],r?fmt(r.values[k])+' '+labels[k][1]:'—',r?human(r):'Пока без замеров')}).join('');
  let warn=rows.filter(r=>r.date===iso(now())&&feedback(r));
- by('alarms').innerHTML=(warn.length?'<aside><b>Сегодня в '+warn[0].time+'</b> '+feedback(warn[0])+' <a href="'+(gecko?'#help':'#other')+'">Что делать →</a></aside>':'')+(gecko&&meals.slice(0,2).filter(x=>x.r.result==='Отказ').length===2?'<aside>Два отказа подряд. Проверьте условия и свяжитесь с врачом по рептилиям.</aside>':'');
+ by('alarms').innerHTML=(warn.length?'<aside><b>Сегодня в '+warn[0].time+'</b> '+feedback(warn[0])+' <a href="#help">Что делать →</a></aside>':'')+(meals.slice(0,2).filter(x=>x.r.result==='Отказ').length===2?'<aside>Два отказа подряд. Проверьте условия и свяжитесь с врачом по рептилиям.</aside>':'');
  by('again').hidden=!last;by('again').onclick=()=>editEvent('meal',meals[0].i,true);
  drawGraph(rows);
  let filtered=items.filter(({r})=>(!by('kind').value||r.kind===by('kind').value)&&(!by('ondate').value||r.date===by('ondate').value));
@@ -126,11 +128,10 @@ by('timeline').onclick=e=>{
  if(edit!==undefined)editEvent(events[+edit].kind,+edit);
  if(del!==undefined&&confirm('Удалить запись за '+human(events[+del])+'?')){events.splice(+del,1);save();dashboard()}
 };
-function setHabitat(){
+function initDiary(){
  by('measure').innerHTML=keys().map(k=>'<option value="'+k+'">'+labels[k][0]+' '+labels[k][1]+'</option>').join('');
  by('kind').value='';by('ondate').value='';limit=12;dashboard()
 }
-by('habitat').onchange=setHabitat;
 for(let id of ['period','measure','kind','ondate'])by(id).onchange=()=>{limit=12;dashboard()};
 by('more').onclick=()=>{limit+=12;dashboard()};
 by('clearDate').onclick=()=>{by('ondate').value='';dashboard()};

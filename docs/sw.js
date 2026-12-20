@@ -2,7 +2,7 @@
 // This project can share a GitHub Pages origin with unrelated applications.
 const scope = self.registration.scope;
 const prefix = 'living-terrarium:' + scope + ':';
-const version = prefix + 'v1';
+const version = prefix + 'v2';
 const paths = [
   './', './index.html', './manifest.webmanifest',
   './icon-192.png', './icon-512.png', './apple-touch-icon.png'

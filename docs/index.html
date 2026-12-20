@@ -128,6 +128,19 @@ dialog{background:var(--bg);color:var(--body);width:min(580px,95vw);max-height:9
 @media(max-width:760px){.cover{flex-direction:column-reverse;align-items:stretch}.hello{padding:5px 18px 22px}.hello p{font-size:14px;margin-bottom:16px}.hello button{font-size:14px;padding:13px 12px}.hello .row{gap:7px}.hello h1{font-size:34px}#home .drawing{width:100%;position:relative;height:clamp(113px,38vw,204px);background-position:50% 40%;mask-image:linear-gradient(0deg,transparent,black 25%)}#cards{grid-template-columns:1fr 1fr}#cards .card:first-child{grid-column:span 2}#cards .big{font-size:20px;margin-bottom:4px}#cards .label{font-size:10px}#cards small{font-size:12px}.env{width:100%;flex-wrap:wrap;gap:5px}.env select{flex:auto}.toolsline a{font-size:13px}#quick .grid{gap:6px}dialog{padding:18px}#quick label{font-size:13px}.todaybar .label{letter-spacing:.5px;font-size:11px}#install{font-size:12px}#again{font-size:12px;padding:9px}.trends select{font-size:13px;padding:8px}#home .trends{padding:14px}}
 @media(max-width:380px){.hello button{font-size:13px;padding:12px 8px}.hello h1{font-size:28px}.hello{padding:5px 12px 18px}.todaybar{gap:5px}#quick .grid{grid-template-columns:1fr}}
 @media print{dialog,#dock,.noPrint,#setup{display:none!important}#home .drawing{width:45%}#home .cover{break-inside:avoid}.rec{break-inside:avoid}#graph svg{max-width:140mm}}
+.residents{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line);border-radius:16px;background:var(--paper);margin:10px 0 16px;overflow:hidden}
+.residents a{display:flex;align-items:center;text-decoration:none;gap:12px;padding:14px 12px;color:var(--ink);line-height:1.35;min-width:0}
+.residents a+a{border-left:1px solid var(--line)}
+.residents a:hover{background:#edf1e4}
+.residents a:focus-visible{outline-offset:-3px}
+.residents .spot{width:clamp(50px,5vw,75px);display:block}
+.residents b,.residents i,.residents small{display:block}
+.residents b{font-size:15px}
+.residents i{font:italic 14px/1.35 Georgia,serif;color:#586554;margin:2px 0}
+.residents small{color:#376450;font-size:12px;font-weight:600}
+@media(min-width:701px) and (max-width:1180px){.residents a{flex-direction:column;text-align:center;gap:5px}}
+@media(max-width:700px){.residents a{padding:9px 3px;flex-direction:column;text-align:center;gap:4px}.residents b{font-size:12px}.residents i{font-size:12px;min-height:33px}.residents small{font-size:11px}.residents .spot{width:54px}.toolsline{gap:4px}.toolsline a{font-size:12px}}
+@media(max-width:375px){.residents{grid-template-columns:100%}.residents a{flex-direction:row;text-align:left;gap:12px;padding:8px 14px}.residents a+a{border-left:none;border-top:1px solid var(--line)}.residents i{min-height:0}}
 </style></head>
 <body><header><div class="head"><button id="menu" aria-label="Оглавление" aria-expanded="false"><svg width="20" height="20" stroke="currentColor" stroke-width="2"><path d="M1 4H19M1 10H19M1 16H19"/></svg><span>Разделы</span></button>
 <a class="brand" href="#home"><svg width="34" height="36" viewBox="0 0 34 36" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M5 33Q17 22 26 8M9 29C-1 13 19 5 31 3Q32 33 9 29ZM14 24L13 14M20 17L21 8M14 24L25 22M20 17L28 14"/></svg>Живой террариум</a>
@@ -146,21 +159,22 @@ dialog{background:var(--bg);color:var(--body);width:min(580px,95vw);max-height:9
 <div class="drawing" aria-hidden="true"></div>
 </div>
 <div id="persist" role="status" hidden></div>
-<div class="row spread toolsline noPrint">
-<label class="env">Место наблюдения<select id="habitat"><option value="gecko">Террариум гаргульи</option><option value="fish">Рыбы · отдельно</option><option value="frog">Лягушки · отдельно</option><option value="crab">Крабы · отдельно</option><option value="snail">Улитки · отдельно</option><option value="shrimp">Креветки · отдельно</option></select></label>
-<a href="#other">Кого можно подселить?</a>
+<div class="row spread toolsline"><b>Обитатели террариума</b><a href="#other">Состав и заселение →</a></div>
+<div class="residents">
+<a href="#care"><span class="spot gecko"></span><span><b>Геккон-гаргулья</b><i>Rhacodactylus auriculatus</i><small>1 особь · уход →</small></span></a>
+<a href="#count"><span class="spot fol"></span><span><b>Ногохвостки</b><i>Folsomia candida</i><small id="seenSpring">1 культура →</small></span></a>
+<a href="#count"><span class="spot iso"></span><span><b>Белые мокрицы</b><i>Trichorhina tomentosa</i><small id="seenIso">1 культура →</small></span></a>
 </div>
-<div id="advice"></div>
 <div id="cards" class="grid3"></div>
 <div id="alarms"></div>
-<div class="row miniLinks noPrint" id="geckoLinks"><a href="#log">Сводка за сутки</a><a href="#count">Колонии и вес</a><a href="#care">Рацион</a><a href="#help">Проблемы</a></div>
+<div class="row miniLinks noPrint" id="geckoLinks"><a href="#web">Пищевая сеть</a><a href="#log">Сводка за сутки</a><a href="#count">Колонии и вес</a><a href="#care">Рацион</a><a href="#help">Проблемы</a></div>
 <div class="box trends">
 <div class="row spread"><h3>Динамика</h3><div class="row filter"><select id="measure" aria-label="Показатель"></select><select id="period" aria-label="Период"><option value="7">7 дней</option><option value="30">30 дней</option><option value="90">90 дней</option></select></div></div>
 <div id="graph"></div></div>
 <div class="row spread"><h3 style="margin:0">История</h3><button class="secondary" id="again" hidden>Повторить кормление</button></div>
 <div class="row filter noPrint" style="margin:14px 0"><select id="kind" aria-label="Тип записи"><option value="">Все записи</option><option value="meal">Кормления</option><option value="obs">Замеры и уход</option></select><input id="ondate" type="date" aria-label="Дата записей"><button id="clearDate">Все даты</button></div>
 <div id="timeline"></div><button id="more" class="secondary" hidden>Ещё записи ↓</button>
-<p class="fine" style="margin-top:20px">В этой истории — быстрые записи выбранного места. Полные суточные отчёты и осмотры колоний хранятся в <a href="#log">журнале запуска</a>. Данные остаются в текущем браузере, синхронизации с другими устройствами нет. <a href="#backup">Скачать или загрузить копию →</a></p>
+<p class="fine" style="margin-top:20px">В истории собраны кормления и быстрые замеры в террариуме гаргульи. Полные суточные отчёты и осмотры колоний хранятся в <a href="#log">журнале запуска</a>. Данные остаются в текущем браузере, синхронизации с другими устройствами нет. <a href="#backup">Скачать или загрузить копию →</a></p>
 <details id="setup"><summary>Установка и работа без сети</summary>
 <p id="offline" role="status"></p><p>Откройте страницу в обычном браузере с интернетом. На Android в меню Chrome выберите «Установить приложение» или «Добавить на главный экран». На iPhone используйте «Поделиться» в Safari, затем «На экран Домой». На компьютере в Chrome или Edge выберите значок установки в адресной строке.</p>
 <p>Перед переносом на другое устройство или в отдельное установленное приложение сохраните JSON. Если записи не появились, восстановите копию через раздел «Журнал запуска». Восстановление заменяет текущие записи. Очищая данные сайта, вы удаляете дневник на этом устройстве. Страницы источников требуют сети.</p>
@@ -206,41 +220,34 @@ dialog{background:var(--bg);color:var(--body);width:min(580px,95vw);max-height:9
 </div><div class="down">↓</div><div class="input">Частицы опада и выделения → бактерии и грибы почвы</div><div class="down">↓</div><div class="input light">Доступные минеральные вещества → обратно к корням ↺</div>
 </div></div>
 <p class="fine">Стрелки показывают путь вещества и действия владельца. Грибы и бактерии работают на всех стадиях распада. Изображения условные, размеры несопоставимы.</p>
-<p><strong>Это открытая система.</strong> Воду и корм геккону даёте вы. Если он поймает мокрицу, это случайная добыча. В почве не разводите кормовых насекомых. Для простоты берите один вид у разводчика, например домового сверчка <i>Acheta domesticus</i>, и скармливайте поштучно. Даже с ним получается четыре намеренно используемых вида животных.</p>
+<p><strong>Это открытая система.</strong> Воду и корм геккону даёте вы. Если он поймает мокрицу, это случайная добыча. В почве не разводите кормовых насекомых. Для простоты берите один вид у разводчика, например домового сверчка <i>Acheta domesticus</i>, и скармливайте поштучно. Сверчки служат только кормом. Сразу удаляйте несъеденных насекомых.</p>
 <p>Вносите только подписанные культуры без примеси других видов. Не добавляйте улиток, червей, многоножек, хищников для контроля колоний и второго геккона. Полностью исключить случайных мелких обитателей живой почвы нельзя.</p>
 <div class="notice"><b>Контроль численности</b> — два постоянных места осмотра, одинаковое время раз в неделю, фото и запись отдельно для каждой культуры. <a href="#population">Как реагировать на рост и спад →</a></div>
 </section>
-<section id="other" data-nav="Совместимость"><h2>Кого оставить с гаргульей</h2>
-<p class="lead">Для проекта 45 × 45 × 90 см оставьте три постоянных вида животных. Среди рыб, лягушек, крабов, улиток и креветок нет необходимого дополнения к этой системе.</p>
+<section id="other" data-nav="Состав и заселение"><h2>Кого и когда заселять</h2>
+<p class="lead">Для одного террариума 45 × 45 × 90 см я выбрал гаргулью и две почвенные колонии. Все три вида живут в одном объёме. Дополнительный водоём не нужен.</p>
 <div class="grid3">
-<div class="card"><span class="label">На ветвях</span><strong>Одна гаргулья</strong><p>Ест на полке, пьёт из миски и с листьев. В открытом водоёме потребности нет.</p></div>
-<div class="card"><span class="label">Под листьями</span><strong>Ногохвостки</strong><p><i>Folsomia candida</i> поедают часть грибного налёта. Сохраняйте влажное убежище.</p></div>
-<div class="card"><span class="label">В опаде</span><strong>Белые мокрицы</strong><p><i>Trichorhina tomentosa</i> дробят отмершую листву. Проверяйте запас опада и численность.</p></div>
+<div class="card"><span class="label">На ветвях</span><strong>Одна гаргулья</strong><p><i>Rhacodactylus auriculatus</i>. Корм и вода на устойчивой полке.</p></div>
+<div class="card"><span class="label">Под листьями</span><strong>Ногохвостки</strong><p><i>Folsomia candida</i> поедают часть грибного налёта.</p></div>
+<div class="card"><span class="label">В опаде</span><strong>Белые мокрицы</strong><p><i>Trichorhina tomentosa</i> измельчают отмершие листья.</p></div>
 </div>
-<p>Лимит в 5–7 видов оставляет запас. При добавлении по виду из всех пяти групп получилось бы восемь постоянных видов. Растения в подсчёт не входят. Кормового сверчка предлагают под наблюдением и удаляют после кормления.</p>
-<aside><strong>Не превращайте дренаж в пруд.</strong> Под сеткой скапливается вода, прошедшая через грунт. У неё нет контролируемого качества и безопасного доступа для обслуживания животных. Сток удаляйте. Для профилактики гнили важнее свободная вентиляция, просыхание поверхности и уборка остатков корма.</aside>
-<p>В природе гаргульи поедают членистоногих и мелких позвоночных. Это создаёт риск для небольших соседей. Крупный краб, в свою очередь, может травмировать геккона клешнёй. Для этой конкретной комбинации нет подтверждения безопасного совместного содержания. См. <a href="https://salamandra-journal.org/images/salamandra/articles/2010/46-1/SAL-2010-46-1-37.pdf">полевое исследование Snyder и соавторов</a> и <a href="https://www.merckvetmanual.com/exotic-and-laboratory-animals/reptiles/management-and-husbandry-of-reptiles">принципы содержания рептилий Merck</a>.</p>
-<h3>Если захочется второго проекта</h3>
-<p>Каждый пример ниже предполагает отдельное видовое жильё. Все пять групп исключены из закупки для гаргульи. До выбора оборудования уточните научное название, взрослый размер, необходимую численность и параметры среды.</p>
-<details><summary>Рыбы · отдельный аквариум</summary>
-<p>Пример — один самец <i>Betta splendens</i>. Ему нужны фильтрация, стабильная температура воды, укрытия и свободный доступ к воздуху у поверхности. В дневнике отмечайте аппетит, состояние плавников и работу фильтра. <a href="https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-tropical-freshwater-fish/how-to-look-after-siamese-fighting-fish-bettas/">OATA о петушках</a>.</p></details>
-<details><summary>Лягушки · условия зависят от вида</summary>
-<p>У лягушек проницаемая кожа. Общая вода и остатки средств для уборки особенно опасны. Например, <i>Hymenochirus boettgeri</i> живёт в воде, всплывает за воздухом и может проигрывать конкуренцию за корм. Следите, достаётся ли еда каждой особи. Это пример водного вида. Наземным лягушкам нужен другой проект. <a href="https://www.merckvetmanual.com/exotic-and-laboratory-animals/amphibians/overview-of-amphibians">Merck о коже амфибий</a>, <a href="https://amphibiansoftheworld.amnh.org/Amphibia/Anura/Pipidae/Dactylethrinae/Hymenochirus/Hymenochirus-boettgeri">каталог AMNH</a>, <a href="https://www.fishkeeper.co.uk/fish/freshwater/miscellaneous/african-dwarf-frog">Fishkeeper об уходе за родом</a>.</p></details>
-<details><summary>Крабы · отдельный палюдариум</summary>
-<p>Крабу-вампиру <i>Geosesarma dennerle</i> нужны суша, фильтруемая вода с удобным выходом, защищённые убежища на время линьки и крышка без путей побега. Проверяйте линьку, травмы и доступность укрытий. <a href="https://www.fishkeeper.co.uk/fish/freshwater/miscellaneous/vampire-crab">Fishkeeper о роде Geosesarma</a>, <a href="https://www.aquariumsource.com/vampire-crab/">Aquarium Source о виде</a>.</p></details>
-<details><summary>Улитки · водные и сухопутные отличаются</summary>
-<p>Аквариумная неритина, продаваемая как <i>Neritina natalensis</i>, питается обрастаниями на поверхностях. В свежем аквариуме ей может не хватить корма. Важны минерализация воды, состояние раковины и защита от побега. Сухопутных улиток для борьбы с плесенью к геккону тоже не подселяйте. <a href="https://www.fishkeeper.co.uk/fish/freshwater/miscellaneous/zebra-snail">Fishkeeper о неритинах</a>.</p></details>
-<details><summary>Креветки · отдельный зрелый аквариум</summary>
-<p>Для колонии <i>Neocaridina davidi</i> важны стабильный состав воды, растительное прикрытие и защита молоди от засасывания фильтром. Следите за линькой и изменениями численности. Избегайте препаратов с медью в воде с беспозвоночными. <a href="https://www.fishkeeper.co.uk/fish/freshwater/miscellaneous/cherry-shrimp">Fishkeeper о креветках-вишнях</a>, <a href="https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-tropical-freshwater-invertebrates/how-to-look-after-freshwater-shrimp-and-snails/">OATA о чувствительности к меди</a>.</p></details>
-<details><summary>Перед запуском отдельного пресноводного аквариума</summary>
+<h3>Порядок запуска</h3>
 <ol>
-<li>Определите реальный объём воды, тип фильтрации, аэрацию, температуру и состав воды для выбранного вида. При подготовке водопроводной воды используйте подходящий кондиционер от хлора и хлорамина.</li>
-<li>Запускайте фильтр без животных по инструкции аквариумного средства для безрыбного запуска. В биофильтре соединения аммиака превращаются в нитрит, затем в нитрат. Следите тестами за динамикой. Одна нулевая проба свежей воды ничего не говорит о способности фильтра перерабатывать отходы.</li>
-<li>До заселения подтвердите устойчивое снижение аммиака и нитрита до неопределяемых значений после предусмотренной инструкцией нагрузки. Проверьте нитрат, pH и жёсткость по требованиям вида. Вносить средство для безрыбного запуска в заселённую воду нельзя.</li>
-<li>После запуска проверяйте работу оборудования ежедневно, воду минимум еженедельно и чаще после изменений. Записывайте дату, температуру, pH, общую и карбонатную жёсткость, аммиак/аммоний, нитрит, нитрат, единицы тестов и объём подмен. При обнаружении аммиака или нитрита в жилом аквариуме проверьте фильтр и аэрацию, выполните частичную подмену подготовленной водой близкого состава и температуры, повторите тест. При симптомах срочно свяжитесь с профильным ветеринаром.</li>
-<li>Для новых рыб Merck рекомендует минимум 30 дней карантина в отдельной подготовленной системе. Для других групп уточняйте протокол у специалиста по конкретному виду. Не переносите воду, грунт и мокрый инвентарь между системами.</li>
+<li><strong>Растения.</strong> Проверьте слив и вентиляцию. Возьмите по одному молодому кусту с подтверждённым выращиванием без пестицидов. После двух недель наблюдения за вредителями посадите <a href="https://plants.ces.ncsu.edu/plants/maranta-leuconeura/">маранту беложильчатую</a> (<i>Maranta leuconeura</i>) в задний угол, <a href="https://plants.ces.ncsu.edu/plants/pilea-cadierei/">пилею Кадье</a> (<i>Pilea cadierei</i>) по диагонали ближе к дверце. Оставьте решётку открытой. Безопасность поедания этих растений гаргульями не установлена.</li>
+<li><strong>Почвенные животные.</strong> Внесите по одной стартовой культуре каждого вида от разводчика. Уточните у него размер порции для вашей площади грунта. Разместите обе культуры на слегка влажной почве в нескольких местах, прикройте чистым дубовым опадом. Под плоской пробкой сохраняйте влагу, рядом оставьте более сухой участок.</li>
+<li><strong>Геккон последним.</strong> Дайте системе минимум шесть недель. Убедитесь, что растения укоренились, обе колонии активны, последние семь полных суток климат стабилен и карантин животного при необходимости завершён. Перед переносом пройдите <a href="#launch">проверку условий</a>. Один только срок готовности не гарантирует.</li>
 </ol>
-<p><a href="https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-tropical-freshwater-fish/how-to-set-up-and-look-after-a-freshwater-tank-aquarium/">OATA о запуске</a>, <a href="https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-tropical-freshwater-fish/how-to-test-water-quality-in-your-freshwater-tank-aquarium/">тестах и подменах</a>, <a href="https://www.merckvetmanual.com/exotic-and-laboratory-animals/aquarium-fish/management-of-aquarium-fish">Merck о карантине рыб</a>.</p></details>
+<p>Гаргулья может поймать отдельных мокриц. Оставьте для них укрытия под пробкой и листвой. Раз в неделю <a href="#count">записывайте наблюдения за обеими колониями</a>. Если видите повреждения кожи геккона или беспозвоночных на ране, отсадите геккона и обратитесь к ветеринару по рептилиям.</p>
+<aside><strong>Запах гнили, слизь, растущий налёт или массовая гибель чистильщиков</strong> — повод отложить заселение. Если геккон уже внутри, перенесите его в проверенное резервное жильё. Проверьте слив, корни и возможные загрязнения. Помёт и остатки корма убирайте ежедневно.</aside>
+<h3>Почему других соседей не добавляем</h3>
+<ul>
+<li>Рыбам нужен аквариум с работающим биофильтром.</li>
+<li>Лягушки чувствительны к загрязнениям из-за <a href="https://www.merckvetmanual.com/exotic-and-laboratory-animals/amphibians/overview-of-amphibians">проницаемой кожи</a>.</li>
+<li>Крабы могут травмировать геккона клешнями.</li>
+<li>Водным улиткам здесь негде жить. Сухопутных исключаем из-за риска повреждения растений и отсутствия подтверждённой совместимости с гаргульей.</li>
+<li>Креветкам нужна стабильная водная среда, которую дренаж не обеспечивает.</li>
+</ul>
+<p class="fine"><a href="https://salamandra-journal.org/images/salamandra/articles/2010/46-1/SAL-2010-46-1-37.pdf">Полевые наблюдения Snyder и соавторов</a> описывают питание гаргульи мелкими животными. <a href="https://www.neherpetoculture.com/isopodcare">NEHERP</a> описывает практику заселения почвы. Эти материалы не гарантируют совместимость или отсутствие плесени.</p>
 </section>
 <section id="size" data-nav="Расчёт и покупки"><h2>Проверка корпуса</h2>
 <p>У <a href="#sources">ReptiFiles</a> для взрослой гаргульи указан минимум 18 × 18 × 36 дюймов, то есть 45,72 × 45,72 × 91,44 см. Номинальные 45 × 45 × 90 чуть меньше даже до вычета грунта. У Dubia минимум ниже. В общем ветеринарном справочнике Merck пространственные ориентиры для древесных ящериц заметно больше. Доказанного универсального минимума для этого вида нет.</p>
@@ -421,14 +428,14 @@ dialog{background:var(--bg);color:var(--body);width:min(580px,95vw);max-height:9
 <div id="loglist" class="table"></div>
 <p class="fine">В журнале пик воздуха от 28 °C — повод проверить нагрев с запасом. Галочка просыхания ставится только после осмотра. Алгоритм сравнивает значения с проектными целями, а не диагностирует здоровье. При опасных симптомах не ждите конца суток.</p>
 <h3 id="count">Колонии и состояние геккона</h3>
-<p>Во время запуска раз в неделю внесите видимую численность под двумя укрытиями суммарно по каждому виду. После переезда можно отдельно вести ежедневные записи о еде, стуле и линьке. Пропуски не считаются нулями.</p>
+<p>Раз в неделю запишите, сколько особей каждого вида вы заметили суммарно под двумя укрытиями. Ноль означает, что при осмотре вы никого не увидели. Это не доказывает гибель колонии. После переезда можно отдельно вести ежедневные записи о еде, стуле и линьке. Пропуски не считаются нулями.</p>
 <form id="weekly" class="box noPrint"><div class="fields"><label>Дата наблюдения<input type="date" name="date" required></label>
-<label>Ногохвостки<select name="spring"></select></label><label>Мокрицы<select name="iso"></select></label><label>Масса, г · если взвесили<input name="mass" type="number" min=".1" step=".1" max="500"></label></div>
+<label>Ногохвостки · <i>F. candida</i><select name="spring"></select></label><label>Мокрицы · <i>T. tomentosa</i><select name="iso"></select></label><label>Масса, г · если взвесили<input name="mass" type="number" min=".1" step=".1" max="500"></label></div>
 <label>Аппетит, помёт, линька, опад, места А и Б, действия<textarea rows="2" name="note" maxlength="500"></textarea></label>
 <div class="row"><button class="primary">Добавить запись</button><button type="reset" class="secondary">Очистить поля</button></div><p role="status" id="weekresult"></p></form>
 <div id="history"></div><div id="colonies" class="table"></div>
 <div class="printOnly" id="blanks"></div>
-<div id="backup" class="noPrint"><h3>Сохранение данных</h3>
+<div id="backup" class="noPrint"><h3>Сохранение данных</h3><p hidden id="archive" class="notice"></p>
 <p>Записи и отметки хранятся в этом браузере для этого файла, если хранилище доступно. При переносе, переименовании или очистке браузера данные могут исчезнуть. Скачивайте копию после изменений. JSON сохраняет журнал, размеры, даты и отметки. CSV содержит быстрые записи, суточные отчёты и осмотры. JSON также сохраняет весь дневник питания и мониторинга. Поддерживается загрузка копии исходного гайда. При восстановлении старой копии новые записи будут заменены, сохраните их отдельно.</p>
 <div class="row"><button id="backupBtn" class="primary">Скачать JSON</button><button id="csv" class="secondary">Скачать CSV</button><button id="load" class="secondary">Восстановить из JSON</button><input id="upload" type="file" accept=".json" hidden></div></div>
 </section>
@@ -742,7 +749,8 @@ let timer;
 function msg(t){by('feedback').textContent=t;clearTimeout(timer);timer=setTimeout(()=>by('feedback').textContent='',3700)}
 let daily=[],weekly=[];
 let events=[],limit=12,selected=-1,mode='meal',installPrompt;
-const places=Object.fromEntries(all('#habitat option').map(x=>[x.value,x.textContent]));
+// The active enclosure is always the gecko's. Keep old identifiers for backup validation and export only.
+const places={gecko:'Террариум гаргульи',fish:'Архив · рыбы',frog:'Архив · лягушки',snail:'Архив · улитки',shrimp:'Архив · креветки',crab:'Архив · крабы'};
 const groupsForJournal={
  gecko:['air','shade','humidity','surface','uvi','weight'],
  fish:['water','ph','nh','nitrite','nitrate','gh','kh','changeL','count'],
@@ -757,13 +765,12 @@ const labels={
 };
 const tasks={clean:'Уборка',drink:'Вода заменена',mist:'Опрыскивание',poop:'Стул',shed:'Линька',filter:'Фильтр проверен',mold:'Плесень или гниль'};
 const marks=env=>env==='gecko'?['drink','clean','mist','poop','shed','mold']:['clean','filter','shed'];
-const getEnv=()=>by('habitat').value;
-const keys=()=>groupsForJournal[getEnv()];
+const keys=()=>groupsForJournal['gecko'];
 const results=['Ещё не проверено','Съедено всё','Съедена часть','Отказ','Не удалось оценить'];
 const foods=['Полнорационная смесь','Сверчки','Другое'];
 const units=['г','мл','шт.','порц.','кап.'];
 const options=arr=>arr.map(x=>'<option>'+esc(x)+'</option>').join('');
-const envName=()=>places[getEnv()];
+
 const localStamp=()=>{let t=new Date();return iso(now())+'T'+nn(t.getHours())+':'+nn(t.getMinutes())};
 const stamp=r=>r.date+'T'+r.time;
 const human=r=>(r.date===iso(now())?'Сегодня':dateRu(r.date))+' · '+r.time;
@@ -782,7 +789,6 @@ function diaryRows(){return [['Место','Дата','Время','Тип','С�
 function feedback(r){
  if(r.kind!=='obs')return '';
  const v=r.values;
- if(r.env!=='gecko')return v.nh>0||v.nitrite>0?'В заселённом аквариуме обнаружены аммиак/аммоний или нитрит. Срочно проверьте фильтр и аэрацию, повторите тест и проведите частичную подмену подходящей водой.':'';
  let tips=[];
  if([v.air,v.shade].some(x=>x>=30||x<=18))tips.push('Опасная температура воздуха. Немедленно проверьте независимым прибором и обеспечьте безопасное резервное жильё.');
  else if(v.air>=28||v.shade>24||v.surface>29)tips.push('Проверьте прогрев и наличие прохладного укрытия.');
@@ -796,15 +802,15 @@ function editEvent(kind,index=-1,copy=false){
  mode=kind;selected=copy?-1:index;
  let x=events[index],meal=mode==='meal';
  q.reset();by('warning').textContent='';
- by('forwhom').textContent=envName();by('caption').textContent=(selected>=0?'Изменить · ':'')+(meal?'Кормление':'Замер и уход');
+ by('forwhom').textContent=places.gecko;by('caption').textContent=(selected>=0?'Изменить · ':'')+(meal?'Кормление':'Замер и уход');
  control('date').max=iso(now());control('date').value=selected>=0?x.date:iso(now());control('time').value=selected>=0?x.time:localStamp().slice(-5);
  control('note').value=selected>=0?x.note:'';
  if(meal){
-  by('formbody').innerHTML=(getEnv()==='gecko'?'<label>Тип корма<select name="food">'+options(foods)+'</select></label>':'<input type="hidden" name="food" value="Другое">')+'<label>Название корма<input name="detail" maxlength="80" placeholder="Марка, вид или состав"></label><div class="grid"><label>Предложено<input type="number" step="any" min="0.001" name="qty" placeholder="Количество"></label><label>Единицы<select name="unit">'+options(units)+'</select></label></div><label>Результат<select name="result">'+options(results)+'</select></label><label class="check"><input type="checkbox" name="removed">Остатки убраны</label>';
+  by('formbody').innerHTML='<label>Тип корма<select name="food">'+options(foods)+'</select></label><label>Название корма<input name="detail" maxlength="80" placeholder="Марка, вид или состав"></label><div class="grid"><label>Предложено<input type="number" step="any" min="0.001" name="qty" placeholder="Количество"></label><label>Единицы<select name="unit">'+options(units)+'</select></label></div><label>Результат<select name="result">'+options(results)+'</select></label><label class="check"><input type="checkbox" name="removed">Остатки убраны</label>';
   if(x){for(let k of ['food','detail','qty','unit'])control(k).value=x[k];if(!copy){control('result').value=x.result;control('removed').checked=x.removed}}
   control('food').onchange=()=>{if(control('food').value==='Сверчки')control('unit').value='шт.'};
  }else{
-  by('formbody').innerHTML='<p class="fine">Заполните только измеренные значения или отметьте уход. Пустое поле не считается нулём.</p><div class="grid">'+keys().map(k=>{let [name,unit,min=0,max=1000000]=labels[k];return '<label>'+name+(unit?', '+unit:'')+'<input type="number" name="'+k+'" min="'+min+'" max="'+max+'" step="'+(k==='count'?1:'any')+'" value="'+(x?.values[k]??'')+'"></label>'}).join('')+'</div><div class="grid">'+marks(getEnv()).map(k=>'<label class="check"><input name="actions" type="checkbox" value="'+k+'" '+(x?.actions.includes(k)?'checked':'')+'>'+tasks[k]+'</label>').join('')+'</div>';
+  by('formbody').innerHTML='<p class="fine">Заполните только измеренные значения или отметьте уход. Пустое поле не считается нулём.</p><div class="grid">'+keys().map(k=>{let [name,unit,min=0,max=1000000]=labels[k];return '<label>'+name+(unit?', '+unit:'')+'<input type="number" name="'+k+'" min="'+min+'" max="'+max+'" step="'+(k==='count'?1:'any')+'" value="'+(x?.values[k]??'')+'"></label>'}).join('')+'</div><div class="grid">'+marks('gecko').map(k=>'<label class="check"><input name="actions" type="checkbox" value="'+k+'" '+(x?.actions.includes(k)?'checked':'')+'>'+tasks[k]+'</label>').join('')+'</div>';
  }
  by('entry').showModal();by('entry').scrollTop=0;by('dismiss').focus()
 }
@@ -813,7 +819,7 @@ by('cancel').onclick=by('dismiss').onclick=()=>by('entry').close();
 q.onsubmit=e=>{
  e.preventDefault();let data=new FormData(q);
  const get=k=>String(data.get(k)??'').trim();
- let r={date:get('date'),time:get('time'),kind:mode,env:getEnv(),note:get('note')};
+ let r={date:get('date'),time:get('time'),kind:mode,env:'gecko',note:get('note')};
  const err=t=>by('warning').textContent=t;
  if(stamp(r)>localStamp())return err('Дата или время в будущем. Укажите фактическое время наблюдения.');
  if(mode==='meal'){
@@ -830,7 +836,7 @@ q.onsubmit=e=>{
  if(mode==='obs'&&Object.keys(r.values).length)by('measure').value=Object.keys(r.values)[0];
  save();dashboard();msg(by('persist').hidden?'Запись сохранена':'Запись в памяти. Скачайте резервную копию.')
 };
-function relevant(){return events.map((r,i)=>({r,i})).filter(x=>x.r.env===getEnv()).sort((a,b)=>stamp(b.r).localeCompare(stamp(a.r)))}
+function relevant(){return events.map((r,i)=>({r,i})).filter(x=>x.r.env==='gecko').sort((a,b)=>stamp(b.r).localeCompare(stamp(a.r)))}
 function drawGraph(rows){
  let k=by('measure').value,p=+by('period').value,start=now()-(p-1)*day;
  let pts=rows.filter(r=>r.kind==='obs'&&r.values[k]!==undefined&&Date.parse(r.date)>=start).reverse().map(r=>[Date.parse(r.date)+(+r.time.slice(0,2)*60 + +r.time.slice(-2))*60000,r.values[k],human(r)]);
@@ -844,20 +850,23 @@ function drawGraph(rows){
  target.innerHTML='<svg role="img" aria-label="'+esc(label)+'" viewBox="0 0 '+w+' 155"><g fill="#4a6257" font-size="12">'+[...new Set([lo,hi])].map(v=>'<text x="0" y="'+(Y(v)+4)+'">'+fmt(v)+'</text><path d="M51 '+Y(v)+' H'+(w-4)+'" stroke="#d1d8ce" stroke-dasharray="4 4"/>').join('')+'<text x="54" y="146">'+dateRu(iso(start)).slice(0,5)+'</text><text x="'+(w-4)+'" text-anchor="end" y="146">Сегодня</text></g><path d="'+lines+'" fill="none" stroke="#286348" stroke-width="2.5"/>'+pts.map(([t,v,l])=>'<circle cx="'+X(t)+'" cy="'+Y(v)+'" r="4" fill="#ad4e28" stroke="white"><title>'+l+' · '+fmt(v)+'</title></circle>').join('')+'</svg><div class="fine">'+label+'</div>'
 }
 function dashboard(){
- let env=getEnv(),gecko=env==='gecko',items=relevant(),rows=items.map(x=>x.r),meals=items.filter(x=>x.r.kind==='meal'),last=meals[0]?.r;
+ let items=relevant(),rows=items.map(x=>x.r),meals=items.filter(x=>x.r.kind==='meal'),last=meals[0]?.r;
  by('today').textContent=new Date().toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long'});
- by('petname').textContent=gecko?'Геккон-гаргулья · 45 × 45 × 90 см':envName();
- $('.drawing').hidden=!gecko;
- by('advice').innerHTML=gecko?'':'<div class="notice">Отдельное жильё. Не подселяйте эту группу к гаргулье. Дневник не проверяет пригодность условий для конкретного вида. <a href="#other">Условия содержания →</a></div>';
- by('geckoLinks').hidden=!gecko;
+ for (const [k,target] of [['spring','seenSpring'],['iso','seenIso']]){
+  const latest=weekly.filter(r=>r[k]!==levels[0]).sort((a,b)=>b.date.localeCompare(a.date))[0];
+  by(target).textContent=latest?dateRu(latest.date)+' · '+latest[k]+' →':'1 культура →';
+ }
+ let archived=events.length-items.length;
+ by('archive').hidden=!archived;
+ by('archive').textContent='Записей из прежних профилей в архиве — '+archived+'. Они сохранены в JSON и CSV и не влияют на показатели террариума.';
  let mix=meals.find(x=>x.r.food===foods[0])?.r;
- let hint=mix&&gecko?'Смесь по схеме через вечер · '+dateRu(iso(Date.parse(mix.date)+day*2)):'';
- if(gecko&&mix&&Date.parse(mix.date)+day*2<now())hint='Проверьте график смеси · без двойной порции';
+ let hint=mix?'Смесь по схеме через вечер · '+dateRu(iso(Date.parse(mix.date)+day*2)):'';
+ if(mix&&Date.parse(mix.date)+day*2<now())hint='Проверьте график смеси · без двойной порции';
  let card=(title,val,sub)=>'<div class="card"><span class="label">'+title+'</span><div class="big">'+esc(val)+'</div><small>'+esc(sub)+'</small></div>';
- let metrics=gecko?['air','humidity']:['water','ph'];
+ let metrics=['air','humidity'];
  by('cards').innerHTML=card('Последнее кормление',last?(last.food==='Другое'?last.detail:last.food):'Нет записей',last?[human(last),last.result,hint].filter(Boolean).join(' · '):'Отметьте порцию и аппетит')+metrics.map(k=>{let r=rows.find(x=>x.values?.[k]!==undefined&&x.kind==='obs');return card(labels[k][0],r?fmt(r.values[k])+' '+labels[k][1]:'—',r?human(r):'Пока без замеров')}).join('');
  let warn=rows.filter(r=>r.date===iso(now())&&feedback(r));
- by('alarms').innerHTML=(warn.length?'<aside><b>Сегодня в '+warn[0].time+'</b> '+feedback(warn[0])+' <a href="'+(gecko?'#help':'#other')+'">Что делать →</a></aside>':'')+(gecko&&meals.slice(0,2).filter(x=>x.r.result==='Отказ').length===2?'<aside>Два отказа подряд. Проверьте условия и свяжитесь с врачом по рептилиям.</aside>':'');
+ by('alarms').innerHTML=(warn.length?'<aside><b>Сегодня в '+warn[0].time+'</b> '+feedback(warn[0])+' <a href="#help">Что делать →</a></aside>':'')+(meals.slice(0,2).filter(x=>x.r.result==='Отказ').length===2?'<aside>Два отказа подряд. Проверьте условия и свяжитесь с врачом по рептилиям.</aside>':'');
  by('again').hidden=!last;by('again').onclick=()=>editEvent('meal',meals[0].i,true);
  drawGraph(rows);
  let filtered=items.filter(({r})=>(!by('kind').value||r.kind===by('kind').value)&&(!by('ondate').value||r.date===by('ondate').value));
@@ -869,11 +878,10 @@ by('timeline').onclick=e=>{
  if(edit!==undefined)editEvent(events[+edit].kind,+edit);
  if(del!==undefined&&confirm('Удалить запись за '+human(events[+del])+'?')){events.splice(+del,1);save();dashboard()}
 };
-function setHabitat(){
+function initDiary(){
  by('measure').innerHTML=keys().map(k=>'<option value="'+k+'">'+labels[k][0]+' '+labels[k][1]+'</option>').join('');
  by('kind').value='';by('ondate').value='';limit=12;dashboard()
 }
-by('habitat').onchange=setHabitat;
 for(let id of ['period','measure','kind','ondate'])by(id).onchange=()=>{limit=12;dashboard()};
 by('more').onclick=()=>{limit+=12;dashboard()};
 by('clearDate').onclick=()=>{by('ondate').value='';dashboard()};
@@ -984,10 +992,10 @@ function download(content,file,type){let a=document.createElement('a');a.href=UR
 by('backupBtn').onclick=()=>download(JSON.stringify(pack()),'terrarium-'+iso(now())+'.json','application/json');
 by('csv').onclick=()=>{const line=row=>row.map(v=>'"'+String(v).replace(/^([\s]*[=+@-])/,"'$1").replaceAll('"','""')+'"').join(';');download('\uFEFF'+[headers,...daily.map(r=>vals(r,true)),[],heads,...weekly.map(r=>vals(r,false)),[],...diaryRows()].map(line).join('\r\n'),'journal.csv','text/csv;charset=utf-8')};
 by('load').onclick=()=>by('upload').click();
-by('upload').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{if(f.size>20000000)throw Error();let o=JSON.parse(await f.text());if(confirm('Заменить записи, размеры и все отметки данными из копии?')){unpack(o);save();render();setHabitat();msg('Копия загружена')}}catch{msg('Не удалось прочитать копию. Выберите JSON этого гайда.')}e.target.value=''};
+by('upload').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{if(f.size>20000000)throw Error();let o=JSON.parse(await f.text());if(confirm('Заменить записи, размеры и все отметки данными из копии?')){unpack(o);save();render();initDiary();msg('Копия загружена')}}catch{msg('Не удалось прочитать копию. Выберите JSON этого гайда.')}e.target.value=''};
 by('blanks').innerHTML=['День / верх / низ / ветка / ночь min–max / пик / влажность до и после / просыхание','Дата / ногохвостки / мокрицы / масса / еда, линька, помёт и действия'].map(h=>'<div class="keep"><h4>'+h+'</h4><table>'+('<tr>'+('<td style="height:9mm;width:12%"></td>'.repeat(8))+'</tr>').repeat(7)+'</table></div>').join('');
 let closed=[];window.addEventListener('beforeprint',()=>{closed=all('details:not([open])');closed.forEach(x=>x.open=true)});window.addEventListener('afterprint',()=>closed.forEach(x=>x.open=false));by('print').onclick=()=>window.print();
-window.addEventListener('focus',()=>{defaults();ready();dashboard()});setHabitat();render();route();
+window.addEventListener('focus',()=>{defaults();ready();dashboard()});initDiary();render();route();
 new ResizeObserver(()=>{if(by('home').classList.contains('on'))drawGraph(relevant().map(x=>x.r))}).observe(by('graph').parentElement);
 window.addEventListener('storage',e=>{if(e.key!==ver||!e.newValue)return;try{by('entry').close();unpack(JSON.parse(e.newValue));render();dashboard();msg('Дневник обновлён в другой вкладке.')}catch{msg('Проверьте резервную копию.')}});
 </script></body></html>

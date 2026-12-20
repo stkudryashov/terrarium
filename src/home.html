@@ -9,21 +9,22 @@
 <div class="drawing" aria-hidden="true"></div>
 </div>
 <div id="persist" role="status" hidden></div>
-<div class="row spread toolsline noPrint">
-<label class="env">Место наблюдения<select id="habitat"><option value="gecko">Террариум гаргульи</option><option value="fish">Рыбы · отдельно</option><option value="frog">Лягушки · отдельно</option><option value="crab">Крабы · отдельно</option><option value="snail">Улитки · отдельно</option><option value="shrimp">Креветки · отдельно</option></select></label>
-<a href="#other">Кого можно подселить?</a>
+<div class="row spread toolsline"><b>Обитатели террариума</b><a href="#other">Состав и заселение →</a></div>
+<div class="residents">
+<a href="#care"><span class="spot gecko"></span><span><b>Геккон-гаргулья</b><i>Rhacodactylus auriculatus</i><small>1 особь · уход →</small></span></a>
+<a href="#count"><span class="spot fol"></span><span><b>Ногохвостки</b><i>Folsomia candida</i><small id="seenSpring">1 культура →</small></span></a>
+<a href="#count"><span class="spot iso"></span><span><b>Белые мокрицы</b><i>Trichorhina tomentosa</i><small id="seenIso">1 культура →</small></span></a>
 </div>
-<div id="advice"></div>
 <div id="cards" class="grid3"></div>
 <div id="alarms"></div>
-<div class="row miniLinks noPrint" id="geckoLinks"><a href="#log">Сводка за сутки</a><a href="#count">Колонии и вес</a><a href="#care">Рацион</a><a href="#help">Проблемы</a></div>
+<div class="row miniLinks noPrint" id="geckoLinks"><a href="#web">Пищевая сеть</a><a href="#log">Сводка за сутки</a><a href="#count">Колонии и вес</a><a href="#care">Рацион</a><a href="#help">Проблемы</a></div>
 <div class="box trends">
 <div class="row spread"><h3>Динамика</h3><div class="row filter"><select id="measure" aria-label="Показатель"></select><select id="period" aria-label="Период"><option value="7">7 дней</option><option value="30">30 дней</option><option value="90">90 дней</option></select></div></div>
 <div id="graph"></div></div>
 <div class="row spread"><h3 style="margin:0">История</h3><button class="secondary" id="again" hidden>Повторить кормление</button></div>
 <div class="row filter noPrint" style="margin:14px 0"><select id="kind" aria-label="Тип записи"><option value="">Все записи</option><option value="meal">Кормления</option><option value="obs">Замеры и уход</option></select><input id="ondate" type="date" aria-label="Дата записей"><button id="clearDate">Все даты</button></div>
 <div id="timeline"></div><button id="more" class="secondary" hidden>Ещё записи ↓</button>
-<p class="fine" style="margin-top:20px">В этой истории — быстрые записи выбранного места. Полные суточные отчёты и осмотры колоний хранятся в <a href="#log">журнале запуска</a>. Данные остаются в текущем браузере, синхронизации с другими устройствами нет. <a href="#backup">Скачать или загрузить копию →</a></p>
+<p class="fine" style="margin-top:20px">В истории собраны кормления и быстрые замеры в террариуме гаргульи. Полные суточные отчёты и осмотры колоний хранятся в <a href="#log">журнале запуска</a>. Данные остаются в текущем браузере, синхронизации с другими устройствами нет. <a href="#backup">Скачать или загрузить копию →</a></p>
 <details id="setup"><summary>Установка и работа без сети</summary>
 <p id="offline" role="status"></p><p>Откройте страницу в обычном браузере с интернетом. На Android в меню Chrome выберите «Установить приложение» или «Добавить на главный экран». На iPhone используйте «Поделиться» в Safari, затем «На экран Домой». На компьютере в Chrome или Edge выберите значок установки в адресной строке.</p>
 <p>Перед переносом на другое устройство или в отдельное установленное приложение сохраните JSON. Если записи не появились, восстановите копию через раздел «Журнал запуска». Восстановление заменяет текущие записи. Очищая данные сайта, вы удаляете дневник на этом устройстве. Страницы источников требуют сети.</p>
