@@ -1,0 +1,24 @@
+{
+  "id": "./",
+  "name": "Живой террариум",
+  "short_name": "Террариум",
+  "description": "Уход за гекконом-гаргульей, дневник кормления и наблюдений, контроль микроклимата и почвенных колоний.",
+  "lang": "ru",
+  "dir": "ltr",
+  "scope": "./",
+  "start_url": "./",
+  "display": "standalone",
+  "theme_color": "#193f33",
+  "background_color": "#faf8f0",
+  "icons": [
+    {"src": "./icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ],
+  "categories": ["lifestyle", "education"],
+  "shortcuts": [
+    {"name": "Дневник питания", "url": "./#home"},
+    {"name": "Климат и свет", "url": "./#climate"},
+    {"name": "Уборка и проблемы", "url": "./#help"}
+  ]
+}
